@@ -2,7 +2,7 @@ extends AutoworkTest
 
 var secrets = {}
 
-func before_all():
+func _before_all():
 	var f = FileAccess.open("res://secrets.json", FileAccess.READ)
 	if f:
 		var json = JSON.new()
@@ -44,7 +44,7 @@ func test_005_fetch_livestreams_api():
 	
 	while time_waited < 5.0 and not signal_state[0]:
 		KickAPI.poll()
-		OS.delay_msec(50)
+		await get_tree().create_timer(0.05).timeout
 		time_waited += 0.05
 		
 	KickAPI.request_completed.disconnect(cb)
